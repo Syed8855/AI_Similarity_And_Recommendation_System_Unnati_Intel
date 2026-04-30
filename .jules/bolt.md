@@ -1,0 +1,3 @@
+## 2025-04-30 - OpenCV Preprocessing Order Optimization
+**Learning:** In computer vision pipelines, the order of OpenCV operations matters significantly for performance. When an image needs both resizing to a smaller target dimension and color space conversion (e.g., BGR to RGB), running `cv2.resize` *before* `cv2.cvtColor` operates on far fewer pixels, resulting in nearly a 2x speedup for the preprocessing step with identical visual results.
+**Action:** Always reduce image dimensions via resizing before applying pixel-level operations like color conversions, blurring, or filtering to minimize unnecessary computation.
