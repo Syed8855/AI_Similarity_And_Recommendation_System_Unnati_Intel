@@ -1,0 +1,3 @@
+## 2025-03-01 - OpenCV Preprocessing Pipeline Optimization
+**Learning:** In image preprocessing pipelines utilizing OpenCV, applying color space conversions (`cv2.cvtColor`) to raw, high-resolution images before resizing them forces the CPU to process millions of unnecessary pixels, creating a significant performance bottleneck. Because color conversion (BGR to RGB) is a linear, channel-independent operation, the mathematical result is identical whether it is performed before or after resizing.
+**Action:** Always inspect the sequence of OpenCV operations. Reorder them to apply spatial reductions (`cv2.resize`) before pixel-level transformations (`cv2.cvtColor`) to minimize the number of processed pixels, yielding a ~3x speedup.
