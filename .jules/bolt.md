@@ -1,0 +1,3 @@
+## $(date +%Y-%m-%d) - [Optimize OpenCV preprocessing and Triplet Generator sampling]
+**Learning:** List comprehensions inside hot loops (like custom data generators) create significant overhead due to constant dynamic array allocation. Rejection sampling is drastically faster when excluding a single element from a list. Additionally, applying color space conversion before resizing forces OpenCV to process unnecessary pixels.
+**Action:** When picking random items while excluding one, use rejection sampling instead of list filtering. When preprocessing images, always resize to the target dimensions *before* applying color space transformations (like `cv2.cvtColor`) to minimize pixel operations.
