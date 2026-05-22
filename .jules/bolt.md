@@ -1,0 +1,3 @@
+## 2026-05-22 - Optimal OpenCV Image Preprocessing Order
+**Learning:** For performance-critical OpenCV operations, resizing images (`cv2.resize`) *before* applying color space transformations (`cv2.cvtColor`) drastically reduces the number of pixels processed. In notebooks modifying these operations, preserving execution outputs and JSON structure using regex replacement is safer than full `json.dump` overrides which produce massive diffs.
+**Action:** Always verify OpenCV color transformations are applied to the smallest possible representation of the image. Use targeted regex or surgical file edits (e.g. `sed` or `replace_with_git_merge_diff`) when editing Jupyter Notebooks to preserve outputs and structure.
