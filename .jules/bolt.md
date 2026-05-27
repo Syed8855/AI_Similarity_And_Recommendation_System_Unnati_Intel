@@ -1,0 +1,3 @@
+## 2026-05-27 - [Rejection Sampling vs List Comprehension in Data Generators]
+**Learning:** For performance-critical loops like data generators (e.g., `create_triplet_generator`), using list comprehensions to exclude a specific item (e.g., `[i for i in indices if i != target]`) before `random.choice` creates severe bottlenecks. It instantiates a new list in memory on every iteration, leading to massive memory churn and overhead.
+**Action:** Replace list comprehensions with rejection sampling (`while` loop picking random choices until a valid one is found) when excluding a single target from a list of indices or labels. It drastically reduces memory allocation overhead and is significantly faster for arrays with modest sizes.
