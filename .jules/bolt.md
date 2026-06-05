@@ -1,0 +1,3 @@
+## 2026-06-05 - [Python Tight Loops & OpenCV Preprocessing]
+**Learning:** List comprehensions with `np.random.choice` are surprisingly slow in Python due to array allocations and NumPy overhead inside tight loops. OpenCV's `cv2.cvtColor` is also an expensive operation when performed on large, raw images before resizing, as it evaluates unnecessary pixels.
+**Action:** Always prefer the standard library's `random.choice` and rejection sampling (while loops) over list comprehensions for small dataset sampling in tight loops. For OpenCV pipelines, resize images first using `cv2.resize` and apply color space conversions (`cv2.cvtColor`) afterward to process significantly fewer pixels.
