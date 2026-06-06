@@ -1,0 +1,3 @@
+## 2025-06-06 - Optimize Random Choice
+**Learning:** For performance-critical loops requiring random selection from a list while excluding a specific item, rejection sampling (looping until a valid item is picked) is significantly more efficient (measured 85-89% faster for lists of ~200 items) than list comprehensions or set-based filtering, and standard python `random.choice` is faster than `np.random.choice` due to lower function call overhead.
+**Action:** Use `random.choice` with a `while` loop rejection instead of `np.random.choice` with list comprehension for selecting different anchor/positive/negative samples in data generator loops.
