@@ -1,0 +1,3 @@
+## 2026-06-13 - Optimize OpenCV Image Preprocessing Sequence
+**Learning:** In computer vision pipelines relying on OpenCV, applying spatial transforms (`cv2.resize`) before color space conversions (`cv2.cvtColor`) drastically reduces the number of pixels processed for large input images. Since channel swapping and spatial interpolation are commutative, swapping their order is mathematically safe and functionally identical.
+**Action:** When working with image ingestion pipelines, ensure resizing to the model's target dimensions happens as early as possible before any per-pixel transformations or color conversions to achieve maximum computational efficiency.
