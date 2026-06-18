@@ -1,0 +1,3 @@
+## 2024-06-25 - [Optimize Python Generator Performance]
+**Learning:** For single-element random selection in tight Python loops, `random.choice` is significantly faster (~50x) than `np.random.choice` due to the latter's high function call overhead and its conversion logic for lists. Furthermore, filtering lists on each iteration using list comprehensions just to exclude one item is very slow.
+**Action:** Replace `np.random.choice` + list comprehension filtering with `random.choice` + rejection sampling (a simple `while True` loop) in tight loops like data generators. Ensure `import random` is added if needed.
