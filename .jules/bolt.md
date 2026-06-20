@@ -1,0 +1,3 @@
+## 2026-06-20 - OpenCV Resizing Pipeline Optimization
+**Learning:** Channel swapping (e.g., BGR to RGB via `cv2.cvtColor`) and spatial resizing (`cv2.resize`) in OpenCV are commutative operations, meaning their order can be safely swapped without altering the final output. However, resizing images to their target dimensions *before* applying color space transformations drastically reduces the number of pixels to process.
+**Action:** For optimal OpenCV image preprocessing performance, always perform `cv2.resize` before `cv2.cvtColor` to process fewer pixels and improve the speed of data pipelines.
